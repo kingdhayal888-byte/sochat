@@ -1265,12 +1265,25 @@ setInterval(() => {
     // Geli LIVE ka hor Community (LIVE | Community | Following | For You)
     tabRow.insertBefore(liveTab, commBtn);
   }
-}
-// Qari badhanka LIVE ee baarka hoose maadaama uu kor ku jiro
+}// 1. Qari sanduuqa "Maxaa cusub maanta?" / "Sawir / Muuqaal" / "Soo dhig (Post)"
+  document.querySelectorAll('div, section, form').forEach(el => {
+    const txt = (el.innerText || '').trim();
+    if (
+      txt.includes('Sawir / Muuqaal') &&
+      txt.includes('Soo dhig (Post)') &&
+      !txt.includes('Community') &&
+      el.offsetHeight < 280
+    ) {
+      el.style.display = 'none';
+    }
+  });
+
+  // 2. Qari badhanka LIVE ee baarka hoose
   document.querySelectorAll('nav button, nav a, footer button, footer a, .bottom-nav button, .bottom-nav a, [class*="bottom"] div, [class*="nav"] button').forEach(btn => {
     if (btn.id === 'sochat-inline-live-tab') return;
     const t = (btn.innerText || '').trim();
     if (t === 'LIVE' || t === '🔴 LIVE') {
       btn.style.display = 'none';
     }
-});},800);
+  });
+}, 800);
