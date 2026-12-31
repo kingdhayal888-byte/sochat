@@ -1235,50 +1235,54 @@ setInterval(() => {
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initLiveScreenBarAndCleanNav);
 } else {
-  initLiveScreenBarAndCleanNav();// Isku xir hal saf: LIVE | Community | Following | For You
+ initLiveScreenBarAndCleanNav();
+}
+
+// Isku xir hal saf: LIVE | Community | Following | For You + Qari Post & LIVE hoose
 setInterval(() => {
-  // 1. Qari baarkii weynaa ee goobooyinka lahaa si hal saf loogu mideeyo
   const oldBar = document.getElementById('sochat-live-stories-bar');
   if (oldBar) oldBar.style.display = 'none';
   document.body.style.paddingTop = '56px';
 
-  // 2. Hel safka ay ku jiraan Community, Following, For You
-  const allEls = Array.from(document.querySelectorAll('button, a, div, span'));
-  const commBtn = allEls.find(el => (el.innerText || '').trim() === 'Community' && el.children.length === 0);
-
-  if (commBtn && commBtn.parentElement && !document.getElementById('sochat-inline-live-tab')) {
-    const tabRow = commBtn.parentElement;
-    tabRow.style.display = 'flex';
-    tabRow.style.alignItems = 'center';
-    tabRow.style.justifyContent = 'center';
-    tabRow.style.gap = '14px';
-
-    // Abuur badhanka LIVE oo la mid ah qaabka Community / Following / For You
-    const liveTab = document.createElement(commBtn.tagName.toLowerCase() === 'button' ? 'button' : 'span');
-    liveTab.id = 'sochat-inline-live-tab';
-    liveTab.innerHTML = '🔴 LIVE';
-    liveTab.style.cssText = 'color:#EF4444; font-weight:bold; font-size:14px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; background:rgba(239,68,68,0.12); border:1px solid #EF4444; padding:4px 10px; border-radius:16px;';
-    liveTab.onclick = () => {
-      if (typeof startSoChatLive === 'function') startSoChatLive();
-    };
-
-    // Geli LIVE ka hor Community (LIVE | Community | Following | For You)
-    tabRow.insertBefore(liveTab, commBtn);
-  }
-}// 1. Qari sanduuqa "Maxaa cusub maanta?" / "Sawir / Muuqaal" / "Soo dhig (Post)"
+  // 1. Qari sanduuqa "Maxaa cusub maanta?" / "Sawir / Muuqaal" / "Soo dhig (Post)"
   document.querySelectorAll('div, section, form').forEach(el => {
     const txt = (el.innerText || '').trim();
     if (
       txt.includes('Sawir / Muuqaal') &&
       txt.includes('Soo dhig (Post)') &&
       !txt.includes('Community') &&
-      el.offsetHeight < 280
+      !txt.includes('For You')
     ) {
       el.style.display = 'none';
     }
   });
 
-  // 2. Qari badhanka LIVE ee baarka hoose
+  // 2. Geli LIVE ka hor Community (LIVE | Community | Following | For You)
+  const allEls = Array.from(document.querySelectorAll('button, a, div, span'));
+  const commBtn = allEls.find(el => {
+    const t = (el.innerText || '').trim();
+    return t === 'Community' && el.offsetWidth > 0 && el.offsetWidth < 160;
+  });
+
+  if (commBtn && commBtn.parentElement && !document.getElementById('sochat-inline-live-tab')) {
+    const tabRow = commBtn.parentElement;
+    tabRow.style.display = 'flex';
+    tabRow.style.alignItems = 'center';
+    tabRow.style.gap = '14px';
+
+    const liveTab = document.createElement('button');
+    liveTab.id = 'sochat-inline-live-tab';
+    liveTab.type = 'button';
+    liveTab.innerHTML = '🔴 LIVE';
+    liveTab.style.cssText = 'color:#EF4444; font-weight:bold; font-size:14px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; background:rgba(239,68,68,0.12); border:1px solid #EF4444; padding:4px 10px; border-radius:16px;';
+    liveTab.onclick = () => {
+      if (typeof startSoChatLive === 'function') startSoChatLive();
+    };
+
+    tabRow.insertBefore(liveTab, commBtn);
+  }
+
+  // 3. Qari badhanka LIVE ee baarka hoose
   document.querySelectorAll('nav button, nav a, footer button, footer a, .bottom-nav button, .bottom-nav a, [class*="bottom"] div, [class*="nav"] button').forEach(btn => {
     if (btn.id === 'sochat-inline-live-tab') return;
     const t = (btn.innerText || '').trim();
