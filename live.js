@@ -119,10 +119,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const currentCoins = userData.coins || 0;
-      if (currentCoins < cost) {
-        alert(`Dhibcahaagu (${currentCoins} Coins) kuma filna hadiyaddan (${cost} Coins)! Fadlan ku shubo Jeebka.`);
-        return;
-      }
+     if (currentCoins < cost) {
+  const modal = document.getElementById('rechargeModal');
+  const msg = document.getElementById('rechargeMsg');
+  if (msg) msg.innerText = `Dhibcahaagu (${currentCoins} Coins) kuma filna ${giftLabel}. Soo iibso hadda si aad u dirto!`;
+  if (modal) modal.style.display = 'flex';
+  return;
+}
 
       // Ka jar qofka diray
       db.ref(`users/${user.uid}/coins`).transaction(c => Math.max(0, (c || 0) - cost));
@@ -332,4 +335,17 @@ function escapeLiveHTML(str) {
     '"': '&quot;',
     "'": '&#39;'
   }[match]));
-}
+}// Shaqada lagu soo iibsanayo Coins-ka marka uu qofku LIVE ku jiro
+window.sooIibsoCoins = function(tiradaCoins) {
+  const user = auth.currentUser;
+  if (!user) return alert("Fadlan gal akoonkaaga marka hore.");
+
+  db.ref(`users/${user.uid}/coins`).transaction(c => (c || 0) + tiradaCoins).then(() => {
+    if (window.currentUserData) {
+      window.currentUserData.coins = (window.currentUserData.coins || 0) + tiradaCoins;
+    }
+    const modal = document.getElementById('rechargeModal');
+    if (modal) modal.style.display = 'none';
+    alert(`✅ Waad ku guulaysatay! ${tiradaCoins} Coins ayaa laguugu daray akoonkaaga. Hadda waad diri kartaa hadiyadda!`);
+  });
+};

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+f<!DOCTYPE html>
 <html lang="so">
 <head>
     <meta charset="UTF-8">
@@ -27,7 +27,7 @@
             <h1>SoChat</h1>
         </div>
         <div id="header-actions">
-            <button id="btn-live-top" onclick="showPage('page-live')">🔴 LIVE</button>
+           
             <button id="btn-wallet-top" onclick="showPage('page-wallet')">💰 Jeebka</button>
             <button id="btn-settings-top" onclick="showPage('page-settings')">⚙️</button>
         </div>
@@ -180,6 +180,16 @@
             }, 2200);
         });
     </script>
-
+ <!-- Sanduuqa Iibsashada Coins-ka (Marka Hadiyad la diro) -->
+<div id="rechargeModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center;">
+    <div style="background:#111827; border:1px solid #FACC15; padding:22px; border-radius:16px; width:85%; max-width:340px; text-align:center;">
+        <h3 style="color:#FACC15; margin-bottom:10px;">💰 Soo Iibso Qadaadiic (Coins)</h3>
+        <p id="rechargeMsg" style="color:#E2E8F0; font-size:14px; margin-bottom:15px;">Kuguma filna Coins si aad hadiyaddan u dirto. Soo iibso hadda!</p>
+        <button onclick="sooIibsoCoins(50)" style="width:100%; background:#FACC15; color:#000; font-weight:bold; border:none; padding:12px; margin-bottom:8px; border-radius:10px; cursor:pointer;">🪙 50 Coins - $0.99</button>
+        <button onclick="sooIibsoCoins(200)" style="width:100%; background:#FACC15; color:#000; font-weight:bold; border:none; padding:12px; margin-bottom:8px; border-radius:10px; cursor:pointer;">🪙 200 Coins - $2.99</button>
+        <button onclick="sooIibsoCoins(500)" style="width:100%; background:#FACC15; color:#000; font-weight:bold; border:none; padding:12px; margin-bottom:12px; border-radius:10px; cursor:pointer;">🪙 500 Coins - $6.99</button>
+        <button onclick="document.getElementById('rechargeModal').style.display='none'" style="background:transparent; color:#9CA3AF; border:none; cursor:pointer;">Xir</button>
+    </div>
+</div>
 </body>
 </html>
