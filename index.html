@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="SoChat - App-ka bulshada, sheekada, iyo tebinta tooska ah (LIVE)">
+    <title>SoChat</title>
+
+    <!-- Naqshadda iyo App Manifest -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+    <!-- 0. SHAASHADDA FURITAANKA (SPLASH SCREEN - SIDA TIKTOK OO KALE) -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1 class="splash-logo">SoChat</h1>
+        </div>
+    </div>
+
+    <!-- 1. QAYBTA SARE (HEADER) -->
+    <header id="app-header">
+        <div class="logo-area" onclick="showPage('page-social')">
+            <h1>SoChat</h1>
+        </div>
+        <div id="header-actions">
+            <button id="btn-live-top" onclick="showPage('page-live')">🔴 LIVE</button>
+            <button id="btn-wallet-top" onclick="showPage('page-wallet')">💰 Jeebka</button>
+            <button id="btn-settings-top" onclick="showPage('page-settings')">⚙️</button>
+        </div>
+    </header>
+
+    <!-- 2. SHAASHADDA GELITAANKA (LOGIN / REGISTER) -->
+    <section id="auth-screen" class="page active">
+        <div class="auth-box">
+            <h2>Ku soo dhawoow SoChat</h2>
+            <p>Gal akoonkaaga ama sameyso mid cusub</p>
+            <input type="email" id="auth-email" placeholder="Email-kaaga geli">
+            <input type="password" id="auth-password" placeholder="Furaha sirta ah (Password)">
+            <button id="btn-login">Gal (Login)</button>
+            <button id="btn-signup" class="secondary">Is-diiwaangeli (Sign Up)</button>
+        </div>
+    </section>
+
+    <!-- 3. SHAASHADDA DHEXE EE BOGAGGA APP-KA -->
+    <main id="app-content" style="display: none;">
+
+        <!-- Bogga Bulshada (Social Feed & Posts) -->
+        <section id="page-social" class="page active">
+            <div class="create-post-box">
+                <textarea id="post-text" placeholder="Maxaa cusub maanta?"></textarea>
+                <div class="post-actions">
+                    <button onclick="showPage('page-camera')">📷 Sawir / Muuqaal</button>
+                    <button id="btn-publish-post">Soo dhig (Post)</button>
+                </div>
+            </div>
+            <div id="social-feed"></div>
+        </section>
+
+        <!-- Bogga Tebinta Tooska ah (LIVE Streaming) -->
+        <section id="page-live" class="page">
+            <div class="live-controls">
+                <h2>Tebinta Tooska ah (LIVE)</h2>
+                <button id="btn-start-live">Bilow LIVE</button>
+                <button id="btn-stop-live" style="display: none;">Jooji LIVE</button>
+            </div>
+            <div id="live-video-container">
+                <video id="local-live-video" autoplay muted playsinline></video>
+            </div>
+            <div id="live-chat-box">
+                <div id="live-messages"></div>
+                <div class="live-input-area">
+                    <input type="text" id="live-chat-input" placeholder="Qor fariin...">
+                    <button id="btn-send-live-msg">Dir</button>
+                    <button id="btn-send-gift">🎁 Hadiyad</button>
+                </div>
+            </div>
+            <div id="active-lives-list"></div>
+        </section>
+
+        <!-- Bogga Kamaradda (Camera & Upload) -->
+        <section id="page-camera" class="page">
+            <h2>Kamaradda SoChat</h2>
+            <video id="camera-preview" autoplay playsinline></video>
+            <canvas id="camera-canvas" style="display: none;"></canvas>
+            <div class="camera-buttons">
+                <button id="btn-capture-photo">📸 Qaad Sawir</button>
+                <button id="btn-record-video">🎥 Duub Muuqaal</button>
+                <input type="file" id="file-upload-input" accept="image/*,video/*" style="display: none;">
+                <button onclick="document.getElementById('file-upload-input').click()">📁 Ka soo dooro Gallery</button>
+            </div>
+            <div id="upload-status"></div>
+        </section>
+
+        <!-- Bogga Dhaqdhaqaaqa (Activity & Notifications) -->
+        <section id="page-activity" class="page">
+            <h2>Dhaqdhaqaaqa & Ogeysiisyada</h2>
+            <div id="activity-list"></div>
+        </section>
+
+        <!-- Bogga Xogtaada (User Profile) -->
+        <section id="page-profile" class="page">
+            <div class="profile-header">
+                <img id="profile-avatar" src="icon-192.png" alt="Sawirka Profile-ka">
+                <h2 id="profile-name">Magaca Isticmaalaha</h2>
+                <p id="profile-bio">Ku soo dhawoow boggaaga SoChat</p>
+                <button id="btn-edit-profile">Wax ka beddel Profile-ka</button>
+            </div>
+            <div id="user-posts-grid"></div>
+        </section>
+
+        <!-- Bogga Jeebka (Wallet & Coins) -->
+        <section id="page-wallet" class="page">
+            <h2>Jeebka SoChat (Wallet)</h2>
+            <div class="wallet-card">
+                <p>Haraagaaga Dhibcaha (Coins):</p>
+                <h3 id="wallet-balance">0</h3>
+                <button id="btn-topup-wallet">Ku shubo Dhibco</button>
+            </div>
+            <div id="wallet-history"></div>
+        </section>
+
+        <!-- Bogga Dejinta (Settings) -->
+        <section id="page-settings" class="page">
+            <h2>Dejinta (Settings)</h2>
+            <div id="settings-options">
+                <button id="btn-founder-panel" onclick="showPage('page-founder')" style="display: none;">👑 Maamulka Sare (Founder)</button>
+                <button id="btn-logout" class="danger">Ka bax Akoonka (Logout)</button>
+            </div>
+        </section>
+
+        <!-- Bogga Maamulka Sare (Founder Admin Panel) -->
+        <section id="page-founder" class="page">
+            <h2>Maamulka Aasaasaha (Founder Panel)</h2>
+            <div id="founder-stats"></div>
+            <div id="founder-users-list"></div>
+        </section>
+
+    </main>
+
+    <!-- 4. BADHAMADA HOOSE (BOTTOM NAVIGATION MENU) -->
+    <nav id="bottom-menu" style="display: none;">
+        <button onclick="showPage('page-social')" class="active">🏠 Hoyga</button>
+        <button onclick="showPage('page-live')">🔴 LIVE</button>
+        <button onclick="showPage('page-camera')">➕ Soo dhig</button>
+        <button onclick="showPage('page-activity')">🔔 Ogeysiis</button>
+        <button onclick="showPage('page-profile')">👤 Profile</button>
+    </nav>
+
+    <!-- 5. MAKTABADDA FIREBASE (VERSION 9 COMPAT) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <!-- 6. FAYLASHAADA JAVASCRIPT SIDA AY U KALA HORREEYAAN -->
+    <script src="app.js"></script>
+    <script src="menu.js"></script>
+    <script src="profile.js"></script>
+    <script src="settings.js"></script>
+    <script src="camera.js"></script>
+    <script src="social.js"></script>
+    <script src="activity.js"></script>
+    <script src="live.js"></script>
+    <script src="wallet.js"></script>
+    <script src="founder.js"></script>
+<script src="sochat-patch.js"></script>
+
+    <!-- QARINTA SHAASHADDA MADOW EE FURITAANKA KADIB 2.5 ILBIRIQSII -->
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if (splash) {
+                    splash.classList.add('fade-out');
+                    setTimeout(() => splash.style.display = 'none', 500);
+                }
+            }, 2200);
+        });
+    </script>
+
+</body>
+</html>

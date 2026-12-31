@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoChat - Tijaabada PWA & Icons</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#d4af37" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card: #12151f;
+      --gold: #d4af37;
+      --gold-light: #f6d770;
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .header {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #151824, #0d0f17);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+    }
+    .header h1 {
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+    .header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 8px;
+    }
+    .status-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.25);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge.ok { background: rgba(34, 197, 94, 0.15); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .badge.err { background: rgba(239, 68, 68, 0.15); color: var(--err); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: center;
+    }
+    .icon-box {
+      background: rgba(0,0,0,0.3);
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .icon-box img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      margin-bottom: 8px;
+      background: #090a0f;
+    }
+    .shape-square { border-radius: 6px; }
+    .shape-rounded { border-radius: 20px; }
+    .shape-circle { border-radius: 50%; }
+    .icon-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #090a0f;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    pre {
+      background: #07080c;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>SoChat — Bogga Tijaabada</h1>
+      <p>Hubinta manifest.json iyo astaamaha dahabiga ah ka hor daabacaadda</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Xaaladda Faylasha (File Check)</h2>
+      <ul class="status-list">
+        <li class="status-item">
+          <span>manifest.json</span>
+          <span id="status-manifest" class="badge">Waa la hubinayaa...</span>
+        </li>
+        <li class="status-item">
+          <span>icon-192.png (192x192)</span>
+          <span id="status-192" class="badge">Waa la hubinayaa...</span>
+        </li>
+        <li class="status-item">
+          <span>icon-512.png (512x512)</span>
+          <span id="status-512" class="badge">Waa la hubinayaa...</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Muuqaalka Astaanta (Icon Preview)</h2>
+      <div class="icons-grid">
+        <div class="icon-box">
+          <img id="prev-sq" src="icon-192.png" alt="Square" class="shape-square" />
+          <span>Afar-gees</span>
+        </div>
+        <div class="icon-box">
+          <img id="prev-rd" src="icon-192.png" alt="Rounded" class="shape-rounded" />
+          <span>Android App</span>
+        </div>
+        <div class="icon-box">
+          <img id="prev-cr" src="icon-512.png" alt="Circle" class="shape-circle" />
+          <span>Goobo (Maskable)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Tijaabada Ku-shubista (Install Test)</h2>
+      <button id="install-btn" class="btn" disabled>Ku shub SoChat (Install App)</button>
+      <p id="install-note" style="margin-top:10px; font-size:0.82rem; color:var(--muted); text-align:center;">
+        Ku fur faylkan Live Server ama HTTPS si badhanka ku-shubistu u shaqeeyo.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>4. Xogta Ku Jirta manifest.json</h2>
+      <pre id="manifest-output">Waa la soo akhrinayaa...</pre>
+    </div>
+  </div>
+
+  <script>
+    function setBadge(id, ok, text) {
+      const el = document.getElementById(id);
+      el.className = "badge " + (ok ? "ok" : "err");
+      el.textContent = text;
+    }
+
+    // Check manifest.json
+    fetch("manifest.json")
+      .then(res => {
+        if (!res.ok) throw new Error("Lama helin");
+        return res.json();
+      })
+      .then(data => {
+        setBadge("status-manifest", true, "Waa Sax ✓");
+        document.getElementById("manifest-output").textContent = JSON.stringify(data, null, 2);
+      })
+      .catch(() => {
+        setBadge("status-manifest", false, "Ma jiro ✗");
+        document.getElementById("manifest-output").textContent = "Khalad: Hubi in manifest.json uu la yaallo tijaabo.html isku meel.";
+      });
+
+    // Check icons
+    function checkImg(src, badgeId) {
+      const img = new Image();
+      img.onload = () => setBadge(badgeId, true, img.naturalWidth + "x" + img.naturalHeight + " ✓");
+      img.onerror = () => setBadge(badgeId, false, "Ma jiro ✗");
+      img.src = src;
+    }
+    checkImg("icon-192.png", "status-192");
+    checkImg("icon-512.png", "status-512");
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    const installBtn = document.getElementById("install-btn");
+    const installNote = document.getElementById("install-note");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.disabled = false;
+      installNote.textContent = "App-ku wuu diyaar u yahay in la tijaabiyo!";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      installNote.textContent = outcome === "accepted" ? "Guul! SoChat waa la shubay." : "Waa la joojiyay.";
+      deferredPrompt = null;
+      installBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>
